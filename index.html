@@ -155,7 +155,7 @@ nav .links a:hover{color:var(--ink)}
 .cat .meta{position:sticky;top:90px}
 .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .mosaic button{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--bg2);aspect-ratio:1}
-.mosaic button.w{grid-column:span 2;aspect-ratio:auto}
+.mosaic button.w{grid-column:span 2;aspect-ratio:2/1}
 .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .mosaic button:hover img{transform:scale(1.06)}
 .mosaic button span{position:absolute;left:8px;bottom:8px;background:#16131CD9;color:var(--ink);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:opacity .25s}
@@ -177,7 +177,6 @@ nav .links a:hover{color:var(--ink)}
 .ticker{display:flex;width:max-content;animation:tick 26s linear infinite;margin:0 0 clamp(28px,4vw,48px)}
 .ticker span{font:700 clamp(56px,10vw,150px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;padding-right:.35em;white-space:nowrap}
 .ticker span:nth-child(even){color:transparent;-webkit-text-stroke:2px #16131C}
-.contact:hover .ticker{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .builder{background:#16131C;color:var(--ink);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
@@ -393,6 +392,12 @@ document.getElementById('builder').addEventListener('submit',e=>e.preventDefault
 document.getElementById('copyMail').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText('daviduio91@hotmail.com');o.textContent=t('copied')}catch(e){o.textContent=t('copyFail')}setTimeout(()=>o.textContent='',3500)});
 /* botones magnéticos */
 if(!touch&&!reduce)document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* menú: ir directo a cada sección, corrigiendo si algo de arriba cambia de alto mientras se desplaza */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();
+ const top=()=>el.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:top(),behavior:reduce?'auto':'smooth'});
+ let n=0;const fix=()=>{n++;const d=Math.abs(el.getBoundingClientRect().top-64);if(d>4)window.scrollTo({top:top(),behavior:'auto'});if(n<3)setTimeout(fix,500)};setTimeout(fix,900);
+ try{history.replaceState(null,'','#'+id)}catch(err){}}));
 
 /* idioma */
 function applyLang(){
