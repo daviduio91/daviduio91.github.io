@@ -121,10 +121,11 @@ nav .links a:hover{color:var(--ink)}
 .card3d span{position:absolute;left:10px;bottom:10px;right:10px;background:#16131CD9;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .floor{position:absolute;left:50%;bottom:6%;width:70%;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse at center,#FF5A4E40,transparent 70%);pointer-events:none}
 .stagehint{text-align:center;color:var(--soft);font-size:14px;margin-top:8px}
+@media(max-width:600px){.stage3d{height:430px}.ring3d{top:46%}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
 </style>
 <section class="band orbit-sec" id="orbita">
 <div class="wrap">
-<div class="sechead"><div><h2 data-i="orbitT">Galería en órbita</h2><p class="lead" style="margin-top:10px" data-i="orbitL">Arrastra para girar, toca una pieza para verla en grande. Elige un área para cambiar la órbita.</p></div>
+<div class="sechead rv"><div><h2 data-i="orbitT">Galería en órbita</h2><p class="lead" style="margin-top:10px" data-i="orbitL">Arrastra para girar, toca una pieza para verla en grande. Elige un área para cambiar la órbita.</p></div>
 <div class="chips" id="chips" role="group" aria-label="Filtrar por área"></div></div>
 </div>
 <div class="stage3d" id="stage" data-cur="drag"><div class="floor"></div><div class="ring3d" id="ring"></div></div>
@@ -145,7 +146,7 @@ nav .links a:hover{color:var(--ink)}
 .curve-nav button:hover{background:#16131C;color:var(--coral)}
 </style>
 <section class="band curve-sec" id="seleccion">
-<div class="wrap sechead"><div><h2 data-i="selT" data-html>Lo que mejor <em>me define</em></h2><p class="lead" style="margin-top:10px" data-i="selL">Mis proyectos favoritos, los que cuentan quién soy como diseñador. Arrastra para recorrerlos.</p></div>
+<div class="wrap sechead rv"><div><h2 data-i="selT" data-html>Lo que mejor <em>me define</em></h2><p class="lead" style="margin-top:10px" data-i="selL">Mis proyectos favoritos, los que cuentan quién soy como diseñador. Arrastra para recorrerlos.</p></div>
 <div class="curve-nav"><button id="cPrev" data-i-aria="prev" aria-label="Anterior">←</button><button id="cNext" data-i-aria="next" aria-label="Siguiente">→</button></div></div>
 <div class="curve" id="curve" tabindex="0" data-cur="drag" aria-label="Proyectos favoritos"></div>
 </section>
@@ -165,11 +166,30 @@ nav .links a:hover{color:var(--ink)}
 .mosaic button span{position:absolute;left:8px;bottom:8px;background:#16131CD9;color:var(--ink);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:opacity .25s}
 .mosaic button:hover span,.mosaic button:focus-visible span{opacity:1}
 @media(max-width:900px){.cat{grid-template-columns:minmax(0,1fr)}.cat .meta{position:static}}
-@media(max-width:600px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* aparición al entrar en pantalla */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .mosaic button{opacity:0;transform:translateY(26px) scale(.95);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k,0)*45ms)}
+.js .cat.in .mosaic button{opacity:1;transform:none}
+.swipe{display:none;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin-top:12px}
+.swipe i{font-style:normal;color:var(--coral);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.count{font:700 14px 'DM Sans',sans-serif;color:var(--coral)}
+@media(max-width:600px){
+.mosaic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(5vw,16px));padding:6px max(5vw,16px) 14px;scrollbar-width:none}
+.mosaic::-webkit-scrollbar{display:none}
+.mosaic button,.mosaic button.w{flex:0 0 74vw;aspect-ratio:4/5;grid-column:auto;scroll-snap-align:center}
+.js .cat.in .mosaic button{transform:scale(.9);opacity:.55;transition:opacity .35s,transform .35s;transition-delay:0s}
+.js .cat.in .mosaic button.cur{transform:none;opacity:1}
+.mosaic button span{opacity:1;font-size:14px}
+.mosaic button.cur img{animation:kb 6s ease-in-out infinite alternate}
+.swipe{display:flex}
+}
+@keyframes kb{to{transform:scale(1.08)}}
 </style>
 <section class="band" id="trabajos">
 <div class="wrap">
-<div class="sechead"><div><h2 data-i="workT">Todos los trabajos, por área</h2><p class="lead" style="margin-top:10px" data-i="workL">Una muestra de cada capítulo de mi portafolio. Toca una imagen para verla completa y abrir el proyecto.</p></div></div>
+<div class="sechead rv"><div><h2 data-i="workT">Todos los trabajos, por área</h2><p class="lead" style="margin-top:10px" data-i="workL">Una muestra de cada capítulo de mi portafolio. Toca una imagen para verla completa y abrir el proyecto.</p></div></div>
 <div class="cats" id="cats"></div>
 </div>
 </section>
@@ -251,8 +271,8 @@ dialog::backdrop{background:#0b090ee6}
 <script>
 {
 const T={
-es:{nOrbit:'Galería 3D',nSel:'Favoritos',nWork:'Trabajos',nContact:'Contacto',role:'Diseñador gráfico y Community Manager · Quito, Ecuador',intro:'Diseño marcas completas, contenido para redes, ilustración, animación de logos y fotografía. Pasa el cursor por el retrato y empieza a explorar.',ctaGal:'Ver la galería 3D',ctaContact:'Contactar',f1:'proyectos publicados',f2:'años diseñando',f3:'áreas creativas',hint:'Mueve el cursor o el dedo',orbitT:'Galería en órbita',orbitL:'Arrastra para girar, toca una pieza para verla en grande. Elige un área para cambiar la órbita.',selT:'Lo que mejor <em>me define</em>',selL:'Mis proyectos favoritos, los que cuentan quién soy como diseñador. Arrastra para recorrerlos.',prev:'Anterior',top:'Volver al inicio',next:'Siguiente',workT:'Todos los trabajos, por área',workL:'Una muestra de cada capítulo de mi portafolio. Toca una imagen para verla completa y abrir el proyecto.',tick1:'Hablemos de tu marca',tick2:'Hablemos de tu marca',tick1b:'Hablemos de tu marca',tick2b:'Hablemos de tu marca',cT:'¿Tienes un proyecto en mente?',cL:'Elige lo que necesitas y te llega listo para enviarme por WhatsApp o correo. Respondo en menos de 48 horas.',mail:'Copiar correo',port:'Portafolio web',bT:'Arma tu mensaje',bNeed:'¿Qué necesitas?',bName:'Tu nombre',bMsg:'Cuéntame en una línea',sendWa:'Enviar por WhatsApp',sendMail:'Enviar por correo',foot:'David Viracocha · Diseño gráfico, contenido y motion · Quito, Ecuador',rights:'© 2026 David Viracocha. Todos los derechos reservados. Las imágenes no se pueden usar sin permiso.',lbOpen:'Ver proyecto',lbClose:'Cerrar',all:'Todo',view:'Ver',drag:'Arrastra',copied:'Correo copiado: daviduio91@hotmail.com',copyFail:'Copia el correo: daviduio91@hotmail.com',hello:'Hola David, soy',need:'Necesito ayuda con',empty:'Elige un servicio y escribe tu nombre para armar el mensaje.',subject:'Proyecto desde tu portafolio',svc:['Branding','Contenido para redes','Ilustración','Video y motion','Fotografía','Diseño web']},
-en:{nOrbit:'3D gallery',nSel:'Favourites',nWork:'Work',nContact:'Contact',role:'Graphic designer & Community Manager · Quito, Ecuador',intro:'I design complete brands, social content, illustration, logo animation and photography. Move your cursor over the portrait and start exploring.',ctaGal:'See the 3D gallery',ctaContact:'Get in touch',f1:'published projects',f2:'years designing',f3:'creative areas',hint:'Move your cursor or finger',orbitT:'Gallery in orbit',orbitL:'Drag to spin, tap a piece to see it large. Pick an area to change the orbit.',selT:'What <em>defines me</em>',selL:'My favourite projects, the ones that say who I am as a designer. Drag to browse them.',prev:'Previous',top:'Back to top',next:'Next',workT:'All the work, by area',workL:'A sample of every chapter of my portfolio. Tap an image to see it whole and open the project.',tick1:"Let's talk about your brand",tick2:"Let's talk about your brand",tick1b:"Let's talk about your brand",tick2b:"Let's talk about your brand",cT:'Got a project in mind?',cL:'Pick what you need and your message is ready to send me by WhatsApp or email. I reply within 48 hours.',mail:'Copy email',port:'Web portfolio',bT:'Build your message',bNeed:'What do you need?',bName:'Your name',bMsg:'Tell me in one line',sendWa:'Send on WhatsApp',sendMail:'Send by email',foot:'David Viracocha · Graphic design, content and motion · Quito, Ecuador',rights:'© 2026 David Viracocha. All rights reserved. Images may not be used without permission.',lbOpen:'View project',lbClose:'Close',all:'All',view:'View',drag:'Drag',copied:'Email copied: daviduio91@hotmail.com',copyFail:'Copy the email: daviduio91@hotmail.com',hello:"Hi David, I'm",need:'I need help with',empty:'Pick a service and write your name to build the message.',subject:'Project from your portfolio',svc:['Branding','Social content','Illustration','Video & motion','Photography','Web design']}
+es:{nOrbit:'Galería 3D',nSel:'Favoritos',nWork:'Trabajos',nContact:'Contacto',role:'Diseñador gráfico y Community Manager · Quito, Ecuador',intro:'Diseño marcas completas, contenido para redes, ilustración, animación de logos y fotografía. Pasa el cursor por el retrato y empieza a explorar.',ctaGal:'Ver la galería 3D',ctaContact:'Contactar',f1:'proyectos publicados',f2:'años diseñando',f3:'áreas creativas',hint:'Mueve el cursor o el dedo',orbitT:'Galería en órbita',orbitL:'Arrastra para girar, toca una pieza para verla en grande. Elige un área para cambiar la órbita.',selT:'Lo que mejor <em>me define</em>',selL:'Mis proyectos favoritos, los que cuentan quién soy como diseñador. Arrastra para recorrerlos.',prev:'Anterior',swipe:'Desliza para ver más',top:'Volver al inicio',next:'Siguiente',workT:'Todos los trabajos, por área',workL:'Una muestra de cada capítulo de mi portafolio. Toca una imagen para verla completa y abrir el proyecto.',tick1:'Hablemos de tu marca',tick2:'Hablemos de tu marca',tick1b:'Hablemos de tu marca',tick2b:'Hablemos de tu marca',cT:'¿Tienes un proyecto en mente?',cL:'Elige lo que necesitas y te llega listo para enviarme por WhatsApp o correo. Respondo en menos de 48 horas.',mail:'Copiar correo',port:'Portafolio web',bT:'Arma tu mensaje',bNeed:'¿Qué necesitas?',bName:'Tu nombre',bMsg:'Cuéntame en una línea',sendWa:'Enviar por WhatsApp',sendMail:'Enviar por correo',foot:'David Viracocha · Diseño gráfico, contenido y motion · Quito, Ecuador',rights:'© 2026 David Viracocha. Todos los derechos reservados. Las imágenes no se pueden usar sin permiso.',lbOpen:'Ver proyecto',lbClose:'Cerrar',all:'Todo',view:'Ver',drag:'Arrastra',copied:'Correo copiado: daviduio91@hotmail.com',copyFail:'Copia el correo: daviduio91@hotmail.com',hello:'Hola David, soy',need:'Necesito ayuda con',empty:'Elige un servicio y escribe tu nombre para armar el mensaje.',subject:'Proyecto desde tu portafolio',svc:['Branding','Contenido para redes','Ilustración','Video y motion','Fotografía','Diseño web']},
+en:{nOrbit:'3D gallery',nSel:'Favourites',nWork:'Work',nContact:'Contact',role:'Graphic designer & Community Manager · Quito, Ecuador',intro:'I design complete brands, social content, illustration, logo animation and photography. Move your cursor over the portrait and start exploring.',ctaGal:'See the 3D gallery',ctaContact:'Get in touch',f1:'published projects',f2:'years designing',f3:'creative areas',hint:'Move your cursor or finger',orbitT:'Gallery in orbit',orbitL:'Drag to spin, tap a piece to see it large. Pick an area to change the orbit.',selT:'What <em>defines me</em>',selL:'My favourite projects, the ones that say who I am as a designer. Drag to browse them.',prev:'Previous',swipe:'Swipe to see more',top:'Back to top',next:'Next',workT:'All the work, by area',workL:'A sample of every chapter of my portfolio. Tap an image to see it whole and open the project.',tick1:"Let's talk about your brand",tick2:"Let's talk about your brand",tick1b:"Let's talk about your brand",tick2b:"Let's talk about your brand",cT:'Got a project in mind?',cL:'Pick what you need and your message is ready to send me by WhatsApp or email. I reply within 48 hours.',mail:'Copy email',port:'Web portfolio',bT:'Build your message',bNeed:'What do you need?',bName:'Your name',bMsg:'Tell me in one line',sendWa:'Send on WhatsApp',sendMail:'Send by email',foot:'David Viracocha · Graphic design, content and motion · Quito, Ecuador',rights:'© 2026 David Viracocha. All rights reserved. Images may not be used without permission.',lbOpen:'View project',lbClose:'Close',all:'All',view:'View',drag:'Drag',copied:'Email copied: daviduio91@hotmail.com',copyFail:'Copy the email: daviduio91@hotmail.com',hello:"Hi David, I'm",need:'I need help with',empty:'Pick a service and write your name to build the message.',subject:'Project from your portfolio',svc:['Branding','Social content','Illustration','Video & motion','Photography','Web design']}
 };
 let L='es';try{const s=localStorage.getItem('dv-lang');if(s==='en'||s==='es')L=s;else if(!(navigator.language||'es').toLowerCase().startsWith('es'))L='en'}catch(e){}
 const t=k=>T[L][k];
@@ -331,10 +351,10 @@ const ring=document.getElementById('ring'),stage=document.getElementById('stage'
 let items=[],ang=0,vel=0,drag=null,moved=0,cur='todo';
 const pick=c=>{let l=c==='todo'?W.filter((w,i)=>i%4===0):W.filter(w=>w.c===c);return l.slice(0,20)};
 function build(){
- items=pick(cur);const N=Math.max(items.length,8),cw=stage.clientWidth<600?140:230;
+ items=pick(cur);const N=Math.max(items.length,8),cw=stage.clientWidth<600?150:230;
  const R=Math.round((cw/2)/Math.tan(Math.PI/N)*1.12);
  ring.style.setProperty('--w',cw+'px');ring.dataset.r=R;
- ring.innerHTML=items.map((w,i)=>`<div class="card3d" data-i="${i}" style="transform:rotateY(${i*360/N}deg) translateZ(${R}px)"><img src="${esc(w.src)}" alt="${esc(title(w))}" loading="lazy"><span>${esc(title(w))}</span></div>`).join('');
+ ring.innerHTML=items.map((w,i)=>`<div class="card3d" data-i="${i}" style="transform:rotateY(${i*360/N}deg) translateZ(${R}px)"><img src="${esc(w.src)}" alt="${esc(title(w))}" decoding="async"><span>${esc(title(w))}</span></div>`).join('');
 }
 function buildChips(){chips.innerHTML=[['todo',t('all')],...Object.entries(CATS).map(([k,v])=>[k,v[L][0]])].map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join('')}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));build();vel=4});
@@ -354,7 +374,7 @@ requestAnimationFrame(orbitLoop);
 /* curved carousel */
 const cv=document.getElementById('curve');
 const SEL=[0,3,6,11,13,24,29,33,36,42,43,45,47,52,60,62,68,73,76].map(i=>W[i]);
-function buildCurve(){cv.innerHTML=SEL.map((w,i)=>`<div class="ccard" data-i="${i}"><div class="ph"><img src="${esc(w.src)}" alt="${esc(title(w))}" loading="lazy"></div><p>${esc(title(w).split(' · ')[0])}</p></div>`).join('');cards=[...cv.children]}
+function buildCurve(){cv.innerHTML=SEL.map((w,i)=>`<div class="ccard" data-i="${i}"><div class="ph"><img src="${esc(w.src)}" alt="${esc(title(w))}" decoding="async"></div><p>${esc(title(w).split(' · ')[0])}</p></div>`).join('');cards=[...cv.children]}
 let cards=[];buildCurve();let off=0,cvel=0,cdrag=null,cmov=0,target=null;
 const geom=()=>{const w=cv.clientWidth,cw=w<600?190:270;cv.style.setProperty('--cw',cw+'px');return{cw,gap:cw*1.1,R:Math.max(w*1.25,1000)}};
 let G=geom();let ro2=new ResizeObserver(()=>G=geom());ro2.observe(cv);
@@ -379,8 +399,17 @@ requestAnimationFrame(curveLoop);
 const catsEl=document.getElementById('cats');
 function buildCats(){catsEl.innerHTML=Object.entries(CATS).map(([k,v])=>{
  const list=W.map((w,i)=>({w,i})).filter(o=>o.w.c===k);
- return `<article class="cat"><div class="meta"><p class="num">${v.n}</p><h3>${esc(v[L][0])}</h3><p class="lead">${esc(v[L][1])}</p></div><div class="mosaic">${list.map((o,j)=>`<button data-i="${o.i}" class="${j%7===0?'w':''}" data-cur="view"><img src="${esc(o.w.src)}" alt="${esc(title(o.w))}" loading="lazy"><span>${esc(title(o.w))}</span></button>`).join('')}</div></article>`}).join('')}
+ return `<article class="cat"><div class="meta"><p class="num">${v.n}</p><h3>${esc(v[L][0])}</h3><p class="lead">${esc(v[L][1])}</p><p class="swipe"><span class="count">1 / ${list.length}</span><span>${esc(t('swipe'))}</span><i>→</i></p></div><div class="mosaic">${list.map((o,j)=>`<button data-i="${o.i}" class="${j%7===0?'w':''}${j===0?' cur':''}" style="--k:${Math.min(j,12)}" data-cur="view"><img src="${esc(o.w.src)}" alt="${esc(title(o.w))}" loading="lazy"><span>${esc(title(o.w))}</span></button>`).join('')}</div></article>`}).join('')}
 catsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(W[+b.dataset.i])});
+
+/* animaciones al entrar en pantalla y carrusel por área en celular */
+document.documentElement.classList.add('js');
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+function watch(){document.querySelectorAll('.rv:not(.in),.cat:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+function centerCards(){document.querySelectorAll('.mosaic').forEach(m=>{if(m.dataset.bound)return;m.dataset.bound=1;const cnt=m.parentElement.querySelector('.count');let raf=0;
+ m.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=m.getBoundingClientRect(),c=r.left+r.width/2;let best=null,bd=1e9,bi=0;
+  [...m.children].forEach((b,i)=>{const br=b.getBoundingClientRect(),d=Math.abs(br.left+br.width/2-c);if(d<bd){bd=d;best=b;bi=i}});
+  [...m.children].forEach(b=>b.classList.toggle('cur',b===best));if(cnt)cnt.textContent=(bi+1)+' / '+m.children.length})},{passive:true})})}
 
 /* contacto interactivo: armar el mensaje */
 const svcEl=document.getElementById('svc'),bName=document.getElementById('bName'),bMsg=document.getElementById('bMsg'),bPrev=document.getElementById('bPrev');
@@ -413,7 +442,7 @@ function applyLang(){
  document.querySelectorAll('[data-i]').forEach(el=>{const v=T[L][el.dataset.i];if(v==null)return;if(el.hasAttribute('data-html'))el.innerHTML=v;else el.textContent=v});
  document.querySelectorAll('[data-i-aria]').forEach(el=>el.setAttribute('aria-label',T[L][el.dataset.iAria]));
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
- buildChips();build();buildCurve();buildCats();buildSvc();msg();fillLb();
+ buildChips();build();buildCurve();buildCats();buildSvc();msg();fillLb();watch();centerCards();
  try{localStorage.setItem('dv-lang',L)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;applyLang()}));
 applyLang();
