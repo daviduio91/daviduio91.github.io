@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Viracocha Portafolio</title>
+<meta name="description" content="Portafolio de David Viracocha: branding, contenido para redes, ilustración, motion y fotografía desde Quito, Ecuador.">
+<meta name="author" content="David Viracocha">
+<meta name="copyright" content="© David Viracocha. Todos los derechos reservados.">
+<meta name="robots" content="index, follow, noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a designer's showreel, confident and playful
+   IDEA a night studio wall where the work floats, spins and bends toward you
+   PICTURE the designer's own portrait with a colour spotlight, then a 3D orbit of 81 works
+   COLOUR night ink #16131C, cream #F7F4EF, coral #FF5A4E accent, teal #2BB3C0 support (from his deck)
+   TYPE Space Grotesk 700 display + DM Sans text
+   LAYOUT hero = title left, portrait reveal right; phone stacks title, portrait, buttons */
+:root{color-scheme:dark;--bg:#16131C;--bg2:#211C29;--ink:#F7F4EF;--soft:#CFC8D6;--coral:#FF5A4E;--teal:#2BB3C0;--line:#3A3344}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:40px;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);font:700 16px 'DM Sans',sans-serif;cursor:pointer}
+.btn.fill{background:var(--coral);border-color:var(--coral);color:#16131C}
+.btn:focus-visible,.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* cursor propio: un punto y un anillo que reaccionan a lo que hay debajo */
+.has-cur,.has-cur *{cursor:none!important}
+.cdot,.cring{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%}
+.cdot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--coral)}
+.cring{width:42px;height:42px;margin:-21px 0 0 -21px;border:1.5px solid #F7F4EFAA;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.cring b{font:700 13px 'DM Sans',sans-serif;color:#16131C;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cring.link{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--coral)}
+.cring.view,.cring.drag{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--coral);border-color:var(--coral)}
+.cring.view b,.cring.drag b{opacity:1}
+.cring.down{scale:.85}
+.cring.dark{border-color:#16131C}
+.cring.none{opacity:0!important}
+.trail{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--coral);pointer-events:none;z-index:99}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:#16131CE6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav b{font-family:'Space Grotesk',sans-serif;font-size:20px}
+nav b span{color:var(--coral)}
+nav .right{display:flex;align-items:center;gap:22px}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--soft);font-weight:500}
+nav .links a:hover{color:var(--ink)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:30px;padding:3px}
+.lang button{min-width:44px;min-height:36px;border:0;border-radius:20px;background:none;color:var(--soft);font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--coral);color:#16131C}
+@media(max-width:760px){nav .links{display:none}}
+</style>
+<nav><b>David<span>.</span></b><div class="right"><div class="links"><a href="#orbita" data-i="nOrbit">Galería 3D</a><a href="#seleccion" data-i="nSel">Selección</a><a href="#trabajos" data-i="nWork">Trabajos</a><a href="#contacto" data-i="nContact">Contacto</a></div>
+<div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.95}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .role{font-size:clamp(20px,2vw,26px);font-weight:500;margin:22px 0 14px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.facts div{border-top:2px solid var(--line);padding-top:10px}
+.facts strong{display:block;font:700 36px 'Space Grotesk',sans-serif;color:var(--coral)}
+.facts span{color:var(--soft);font-size:14px}
+.reveal{position:relative;aspect-ratio:3/4;border-radius:28px;overflow:hidden;touch-action:none;background:#000;box-shadow:0 0 0 1px var(--line)}
+.reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reveal .base{filter:grayscale(1) contrast(1.35) brightness(.85)}
+.reveal .tint{position:absolute;inset:0;background:linear-gradient(160deg,#FF5A4E 0%,#2A1E3A 70%);mix-blend-mode:multiply}
+.reveal .color{--x:50%;--y:35%;--r:150px;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 62%,transparent 100%)}
+.reveal .ring{position:absolute;left:0;top:0;width:var(--d,300px);height:var(--d,300px);margin:calc(var(--d,300px)/-2) 0 0 calc(var(--d,300px)/-2);border:2px solid #F7F4EF99;border-radius:50%;pointer-events:none}
+.reveal .hint{position:absolute;left:16px;bottom:16px;background:#16131CD9;padding:8px 14px;border-radius:30px;font-size:14px;font-weight:500}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.reveal{max-height:70svh;aspect-ratio:4/5}}
+</style>
+<header class="band" id="inicio">
+<div class="hero">
+<div>
+<h1>David<br><em>Viracocha</em></h1>
+<p class="role" data-i="role">Diseñador gráfico y Community Manager · Quito, Ecuador</p>
+<p class="lead" data-i="intro">Diseño marcas completas, contenido para redes, ilustración, animación de logos y fotografía. Pasa el cursor por el retrato y empieza a explorar.</p>
+<div class="cta"><a class="btn fill" href="#orbita" data-i="ctaGal">Ver la galería 3D</a><a class="btn" href="#contacto" data-i="ctaContact">Contactar</a></div>
+<div class="facts"><div><strong>84</strong><span data-i="f1">proyectos publicados</span></div><div><strong>+5</strong><span data-i="f2">años diseñando</span></div><div><strong>5</strong><span data-i="f3">áreas creativas</span></div></div>
+</div>
+<div class="reveal" id="reveal" data-cur="none" aria-label="Retrato de David Viracocha">
+<img class="base" src="img/david.jpg" alt="">
+<div class="tint"></div>
+<img class="color" id="revColor" src="img/david.jpg" alt="Retrato de David Viracocha">
+<div class="ring" id="revRing"></div>
+<p class="hint" data-i="hint">Mueve el cursor o el dedo</p>
+</div>
+</div>
+</header>
+
+<style>
+.orbit-sec{background:linear-gradient(180deg,var(--bg) 0%,#1D1726 100%)}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:30px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:500 15px 'DM Sans',sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage3d{position:relative;height:clamp(520px,58vw,720px);margin:0 calc(-1*max(5vw,16px));perspective:1500px;overflow:clip;cursor:grab;touch-action:pan-y;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.ring3d{position:absolute;left:50%;top:38%;width:0;height:0;transform-style:preserve-3d}
+.card3d{position:absolute;width:var(--w);height:calc(var(--w)*1.3);left:calc(var(--w)/-2);top:calc(var(--w)*-.65);border-radius:18px;overflow:hidden;background:var(--bg2);box-shadow:0 0 0 1px #ffffff1a;transform-style:preserve-3d}
+.card3d img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card3d span{position:absolute;left:10px;bottom:10px;right:10px;background:#16131CD9;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.floor{position:absolute;left:50%;bottom:6%;width:70%;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse at center,#FF5A4E40,transparent 70%);pointer-events:none}
+.stagehint{text-align:center;color:var(--soft);font-size:14px;margin-top:8px}
+</style>
+<section class="band orbit-sec" id="orbita">
+<div class="wrap">
+<div class="sechead"><div><h2 data-i="orbitT">Galería en órbita</h2><p class="lead" style="margin-top:10px" data-i="orbitL">Arrastra para girar, toca una pieza para verla en grande. Elige un área para cambiar la órbita.</p></div>
+<div class="chips" id="chips" role="group" aria-label="Filtrar por área"></div></div>
+</div>
+<div class="stage3d" id="stage" data-cur="drag"><div class="floor"></div><div class="ring3d" id="ring"></div></div>
+</section>
+
+<style>
+.curve-sec{background:var(--coral);color:#16131C;overflow:clip}
+.curve-sec .lead{color:#3a1714}
+.curve-sec h2 em{font-style:normal;-webkit-text-stroke:2px #16131C;color:transparent}
+/* sin bordes duros: el carrusel ocupa todo el ancho y se desvanece hacia los lados */
+.curve{position:relative;height:clamp(460px,50vw,600px);margin:0 calc(-1*max(5vw,16px));cursor:grab;touch-action:pan-y;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.ccard{position:absolute;left:50%;top:6%;width:var(--cw);margin-left:calc(var(--cw)/-2);transform-origin:50% 50%}
+.ccard .ph{width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#16131C;box-shadow:0 24px 50px -24px #16131CAA}
+.ccard img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ccard p{margin-top:12px;font:700 17px 'Space Grotesk',sans-serif;text-align:center;white-space:nowrap}
+.curve-nav{display:flex;gap:10px}
+.curve-nav button{width:52px;height:52px;border-radius:50%;border:2px solid #16131C;background:none;color:#16131C;font-size:22px;cursor:pointer}
+.curve-nav button:hover{background:#16131C;color:var(--coral)}
+</style>
+<section class="band curve-sec" id="seleccion">
+<div class="wrap sechead"><div><h2 data-i="selT" data-html>Lo que mejor <em>me define</em></h2><p class="lead" style="margin-top:10px" data-i="selL">Mis proyectos favoritos, los que cuentan quién soy como diseñador. Arrastra para recorrerlos.</p></div>
+<div class="curve-nav"><button id="cPrev" data-i-aria="prev" aria-label="Anterior">←</button><button id="cNext" data-i-aria="next" aria-label="Siguiente">→</button></div></div>
+<div class="curve" id="curve" tabindex="0" data-cur="drag" aria-label="Proyectos favoritos"></div>
+</section>
+
+<style>
+.cats{display:grid;gap:clamp(48px,6vw,80px)}
+.cat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.cat .num{font:700 64px/1 'Space Grotesk',sans-serif;color:var(--coral)}
+.cat h3{font-size:30px;margin:8px 0 10px}
+.cat .lead{font-size:16px}
+.cat .meta{position:sticky;top:90px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mosaic button{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--bg2);aspect-ratio:1}
+.mosaic button.w{grid-column:span 2;aspect-ratio:auto}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mosaic button:hover img{transform:scale(1.06)}
+.mosaic button span{position:absolute;left:8px;bottom:8px;background:#16131CD9;color:var(--ink);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:opacity .25s}
+.mosaic button:hover span,.mosaic button:focus-visible span{opacity:1}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1fr)}.cat .meta{position:static}}
+@media(max-width:600px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="trabajos">
+<div class="wrap">
+<div class="sechead"><div><h2 data-i="workT">Todos los trabajos, por área</h2><p class="lead" style="margin-top:10px" data-i="workL">Una muestra de cada capítulo de mi portafolio. Toca una imagen para verla completa y abrir el proyecto.</p></div></div>
+<div class="cats" id="cats"></div>
+</div>
+</section>
+
+<style>
+/* contacto: mismo coral que los números, con todo respondiendo al cursor */
+.contact{position:relative;background:var(--coral);color:#16131C;overflow:clip}
+.contact .lead{color:#3a1714}
+.ticker{display:flex;width:max-content;animation:tick 26s linear infinite;margin:0 0 clamp(28px,4vw,48px)}
+.ticker span{font:700 clamp(56px,10vw,150px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;padding-right:.35em;white-space:nowrap}
+.ticker span:nth-child(even){color:transparent;-webkit-text-stroke:2px #16131C}
+.contact:hover .ticker{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.builder{background:#16131C;color:var(--ink);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.builder h3{font-size:26px}
+.builder label{font-size:14px;color:var(--soft);display:grid;gap:8px}
+.svc{display:flex;flex-wrap:wrap;gap:8px}
+.svc button{min-height:44px;padding:0 16px;border-radius:30px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:500 15px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.svc button[aria-pressed=true]{background:var(--coral);color:#16131C;border-color:var(--coral);transform:translateY(-2px)}
+.builder input,.builder textarea{font:16px 'DM Sans',sans-serif;color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+.builder input:focus,.builder textarea:focus{outline:none;border-color:var(--coral)}
+.preview{font-size:14px;color:var(--soft);background:#0f0d13;border-radius:14px;padding:12px 14px;min-height:48px}
+.send{display:flex;gap:10px;flex-wrap:wrap}
+.send .btn{border-color:var(--coral)}
+.links2{list-style:none;margin:0;padding:0;display:grid}
+.links2 li{border-top:2px solid #16131C}
+.links2 li:last-child{border-bottom:2px solid #16131C}
+.links2 a,.links2 button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:18px 4px;background:none;border:0;color:#16131C;text-decoration:none;font:700 clamp(20px,2.2vw,28px) 'Space Grotesk',sans-serif;cursor:pointer;text-align:left;transition:padding .35s,background .35s,color .35s}
+.links2 small{font:500 15px 'DM Sans',sans-serif;opacity:.75;overflow-wrap:anywhere}
+.links2 a:hover,.links2 button:hover{padding-left:18px;background:#16131C;color:var(--coral)}
+.copied{font-size:15px;font-weight:700;min-height:24px;margin-top:10px}
+.mag{display:inline-flex;transition:transform .25s}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center;display:grid;gap:6px}
+</style>
+<section class="band contact" id="contacto">
+<div class="ticker" aria-hidden="true"><span data-i="tick1">Hablemos de tu marca</span><span data-i="tick2">Hablemos de tu marca</span><span data-i="tick1b">Hablemos de tu marca</span><span data-i="tick2b">Hablemos de tu marca</span></div>
+<div class="wrap cgrid">
+<div>
+<h2 data-i="cT">¿Tienes un proyecto en mente?</h2>
+<p class="lead" style="margin:12px 0 26px" data-i="cL">Elige lo que necesitas y te llega listo para enviarme por WhatsApp o correo. Respondo en menos de 48 horas.</p>
+<ul class="links2">
+<li><button id="copyMail" data-cur="link"><span data-i="mail">Copiar correo</span><small>daviduio91@hotmail.com</small></button></li>
+<li><a href="https://wa.me/593983226735" data-cur="link"><span>WhatsApp</span><small>+593 98 322 6735</small></a></li>
+<li><a href="https://www.behance.net/daviduio91" data-cur="link"><span>Behance</span><small>behance.net/daviduio91</small></a></li>
+<li><a href="https://daviduio91.myportfolio.com" data-cur="link"><span data-i="port">Portafolio web</span><small>daviduio91.myportfolio.com</small></a></li>
+</ul>
+<p class="copied" id="copied" role="status" aria-live="polite"></p>
+</div>
+<form class="builder" id="builder">
+<h3 data-i="bT">Arma tu mensaje</h3>
+<label><span data-i="bNeed">¿Qué necesitas?</span><div class="svc" id="svc" role="group"></div></label>
+<label for="bName"><span data-i="bName">Tu nombre</span><input id="bName" autocomplete="name"></label>
+<label for="bMsg"><span data-i="bMsg">Cuéntame en una línea</span><textarea id="bMsg" rows="3"></textarea></label>
+<p class="preview" id="bPrev" aria-live="polite"></p>
+<div class="send"><a class="btn fill mag" id="sendWa" href="#" data-cur="link" data-i="sendWa">Enviar por WhatsApp</a><a class="btn mag" id="sendMail" href="#" data-cur="link" data-i="sendMail">Enviar por correo</a></div>
+</form>
+</div>
+</section>
+<footer><span data-i="foot">David Viracocha · Diseño gráfico, contenido y motion · Quito, Ecuador</span><span data-i="rights">© 2026 David Viracocha. Todos los derechos reservados. Las imágenes no se pueden usar sin permiso.</span></footer>
+
+<style>
+dialog{border:0;padding:12px 0;background:transparent;max-width:min(1100px,94vw);max-height:100svh;overflow:visible;color:var(--ink)}
+dialog::backdrop{background:#0b090ee6}
+.lb{display:grid;gap:12px}
+.lbimg{position:relative;justify-self:center}
+.lbimg img{max-height:calc(100svh - 150px);max-width:100%;width:auto;border-radius:14px}
+.lbimg::after{content:'© David Viracocha';position:absolute;right:14px;bottom:12px;font:700 13px 'DM Sans',sans-serif;color:#ffffffcc;text-shadow:0 1px 6px #0009;pointer-events:none}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lb h3{font-size:24px}
+.lb small{color:var(--soft);font-size:14px}
+.lb .acts{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.lbimg img{max-height:calc(100svh - 220px)}}
+</style>
+<dialog id="lb"><div class="lb"><div class="lbimg"><img id="lbImg" alt=""></div><div class="bar"><div><h3 id="lbT"></h3><small id="lbC"></small></div><div class="acts"><a class="btn fill" id="lbLink" href="#" data-i="lbOpen">Ver proyecto</a><button class="btn" id="lbClose" data-i="lbClose">Cerrar</button></div></div></div></dialog>
+<div class="cdot" id="cdot" hidden></div><div class="cring" id="cring" hidden><b id="clab"></b></div>
+
+<script>
+{
+const T={
+es:{nOrbit:'Galería 3D',nSel:'Favoritos',nWork:'Trabajos',nContact:'Contacto',role:'Diseñador gráfico y Community Manager · Quito, Ecuador',intro:'Diseño marcas completas, contenido para redes, ilustración, animación de logos y fotografía. Pasa el cursor por el retrato y empieza a explorar.',ctaGal:'Ver la galería 3D',ctaContact:'Contactar',f1:'proyectos publicados',f2:'años diseñando',f3:'áreas creativas',hint:'Mueve el cursor o el dedo',orbitT:'Galería en órbita',orbitL:'Arrastra para girar, toca una pieza para verla en grande. Elige un área para cambiar la órbita.',selT:'Lo que mejor <em>me define</em>',selL:'Mis proyectos favoritos, los que cuentan quién soy como diseñador. Arrastra para recorrerlos.',prev:'Anterior',next:'Siguiente',workT:'Todos los trabajos, por área',workL:'Una muestra de cada capítulo de mi portafolio. Toca una imagen para verla completa y abrir el proyecto.',tick1:'Hablemos de tu marca',tick2:'Hablemos de tu marca',tick1b:'Hablemos de tu marca',tick2b:'Hablemos de tu marca',cT:'¿Tienes un proyecto en mente?',cL:'Elige lo que necesitas y te llega listo para enviarme por WhatsApp o correo. Respondo en menos de 48 horas.',mail:'Copiar correo',port:'Portafolio web',bT:'Arma tu mensaje',bNeed:'¿Qué necesitas?',bName:'Tu nombre',bMsg:'Cuéntame en una línea',sendWa:'Enviar por WhatsApp',sendMail:'Enviar por correo',foot:'David Viracocha · Diseño gráfico, contenido y motion · Quito, Ecuador',rights:'© 2026 David Viracocha. Todos los derechos reservados. Las imágenes no se pueden usar sin permiso.',lbOpen:'Ver proyecto',lbClose:'Cerrar',all:'Todo',view:'Ver',drag:'Arrastra',copied:'Correo copiado: daviduio91@hotmail.com',copyFail:'Copia el correo: daviduio91@hotmail.com',hello:'Hola David, soy',need:'Necesito ayuda con',empty:'Elige un servicio y escribe tu nombre para armar el mensaje.',subject:'Proyecto desde tu portafolio',svc:['Branding','Contenido para redes','Ilustración','Video y motion','Fotografía','Diseño web']},
+en:{nOrbit:'3D gallery',nSel:'Favourites',nWork:'Work',nContact:'Contact',role:'Graphic designer & Community Manager · Quito, Ecuador',intro:'I design complete brands, social content, illustration, logo animation and photography. Move your cursor over the portrait and start exploring.',ctaGal:'See the 3D gallery',ctaContact:'Get in touch',f1:'published projects',f2:'years designing',f3:'creative areas',hint:'Move your cursor or finger',orbitT:'Gallery in orbit',orbitL:'Drag to spin, tap a piece to see it large. Pick an area to change the orbit.',selT:'What <em>defines me</em>',selL:'My favourite projects, the ones that say who I am as a designer. Drag to browse them.',prev:'Previous',next:'Next',workT:'All the work, by area',workL:'A sample of every chapter of my portfolio. Tap an image to see it whole and open the project.',tick1:"Let's talk about your brand",tick2:"Let's talk about your brand",tick1b:"Let's talk about your brand",tick2b:"Let's talk about your brand",cT:'Got a project in mind?',cL:'Pick what you need and your message is ready to send me by WhatsApp or email. I reply within 48 hours.',mail:'Copy email',port:'Web portfolio',bT:'Build your message',bNeed:'What do you need?',bName:'Your name',bMsg:'Tell me in one line',sendWa:'Send on WhatsApp',sendMail:'Send by email',foot:'David Viracocha · Graphic design, content and motion · Quito, Ecuador',rights:'© 2026 David Viracocha. All rights reserved. Images may not be used without permission.',lbOpen:'View project',lbClose:'Close',all:'All',view:'View',drag:'Drag',copied:'Email copied: daviduio91@hotmail.com',copyFail:'Copy the email: daviduio91@hotmail.com',hello:"Hi David, I'm",need:'I need help with',empty:'Pick a service and write your name to build the message.',subject:'Project from your portfolio',svc:['Branding','Social content','Illustration','Video & motion','Photography','Web design']}
+};
+let L='es';try{const s=localStorage.getItem('dv-lang');if(s==='en'||s==='es')L=s;else if(!(navigator.language||'es').toLowerCase().startsWith('es'))L='en'}catch(e){}
+const t=k=>T[L][k];
+
+/* proyectos: [imagen, título ES, título EN, área, página en Adobe Portfolio] */
+const W=[
+['devilhuma__01','DevilHuma','DevilHuma','marca','devilhuma'],['devilhuma__05','DevilHuma · Logotipo','DevilHuma · Logo','marca','devilhuma'],['devilhuma__03','DevilHuma · Lenguaje visual','DevilHuma · Visual language','marca','devilhuma'],
+['nativa__cover','Nativa · Café','Nativa · Coffee','marca','nativa'],['nativa__04','Nativa · Empaques','Nativa · Packaging','marca','nativa'],['nativa__06','Nativa · Aplicaciones','Nativa · Applications','marca','nativa'],
+['proyecto-para-impresion__01','Andes Bean Bear','Andes Bean Bear','marca','proyecto-para-impresion'],['proyecto-para-impresion__03','Andes Bean Bear · Kiosko','Andes Bean Bear · Kiosk','marca','proyecto-para-impresion'],['proyecto-para-impresion__05','Andes Bean Bear · Bolsa','Andes Bean Bear · Bag','marca','proyecto-para-impresion'],
+['mvp__04','Eatletics · Landing page','Eatletics · Landing page','marca','mvp'],['mvp__05','Eatletics · Sticker','Eatletics · Sticker','marca','mvp'],
+['propuesta-de-renovacion-de-logo-para-vans__07','Vans · Calzado','Vans · Footwear','marca','propuesta-de-renovacion-de-logo-para-vans'],['propuesta-de-renovacion-de-logo-para-vans__01','Vans · Logo','Vans · Logo','marca','propuesta-de-renovacion-de-logo-para-vans'],
+['logo-tipo__05','Marca para fotografía','Photography brand','marca','logo-tipo'],['logo-mammut-cf__01','Mammutt CF','Mammutt CF','marca','logo-mammut-cf'],['logo-biari__01','Biari','Biari','marca','logo-biari'],
+['logo-devil-huma__01','Quito capital','Quito capital','marca','logo-devil-huma'],['devil-huma__01','Devil Huma','Devil Huma','marca','devil-huma'],['logo-boulders-bikers__01',"Boulder's Biker","Boulder's Biker",'marca','logo-boulders-bikers'],
+['daylicius__01','Daylicius','Daylicius','marca','daylicius'],['logo-para-osiris__01','Osiris','Osiris','marca','logo-para-osiris'],['logo-para-queso-artesanal__01','La vaca lechera','La vaca lechera','marca','logo-para-queso-artesanal'],
+['manual-de-identidad__01','Manual de identidad','Identity manual','marca','manual-de-identidad'],['go-ins__cover','GO-INS','GO-INS','marca','go-ins'],
+['feed-para-empresa-de-turismo__01','Intensamente, versión Taca','Inside Out, Taca edition','redes','feed-para-empresa-de-turismo'],['feed-para-empresa-de-turismo__02','Taca · Envidia','Taca · Envy','redes','feed-para-empresa-de-turismo'],['feed-para-empresa-de-turismo__03','Taca · Alegría','Taca · Joy','redes','feed-para-empresa-de-turismo'],
+['feed-para-empresa-de-turismo__05','Taca · Temor','Taca · Fear','redes','feed-para-empresa-de-turismo'],['feed-para-empresa-de-turismo__07','Taca · Furia','Taca · Anger','redes','feed-para-empresa-de-turismo'],
+['black-friday-viernes-negro__01','Black Friday · San Andrés','Black Friday · San Andrés','redes','black-friday-viernes-negro'],['black-friday-viernes-negro__02','Black Friday · Medellín','Black Friday · Medellín','redes','black-friday-viernes-negro'],['black-friday-viernes-negro__03','Black Friday · Panamá','Black Friday · Panama','redes','black-friday-viernes-negro'],
+['dia-mundial-del-turismo__01','Día Mundial del Turismo','World Tourism Day','redes','dia-mundial-del-turismo'],['poster__01','Nestlé Fitness','Nestlé Fitness','redes','poster'],['poster-1__01','Fitness · Corazón','Fitness · Heart','redes','poster-1'],['poster-2__01','Fitness · Balanza','Fitness · Scale','redes','poster-2'],
+['campana-para-wwf__01','WWF','WWF','redes','campana-para-wwf'],['protege-las-galapagos__01','Protege las Galápagos','Protect the Galápagos','redes','protege-las-galapagos'],
+['coca-cola__01','Coca-Cola · Tienda en línea','Coca-Cola · Online store','redes','coca-cola'],['3d-lata-de-coca-cola__01','Coca-Cola · Lata 3D','Coca-Cola · 3D can','redes','3d-lata-de-coca-cola'],['diseno-para-puertas-de-local__01','Puertas de agencia','Agency doors','redes','diseno-para-puertas-de-local'],['turismo__01','Publicidad de turismo','Tourism advertising','redes','turismo'],
+['death-proof__01','Death Proof','Death Proof','arte','death-proof'],['cartel__01','Cartel','Poster','arte','cartel'],['cartoon__01','Cartoon','Cartoon','arte','cartoon'],['calavera__01','Calavera','Skull','arte','calavera'],
+['feid__01','Feid','Feid','arte','feid'],['vector-de-gastly__01','Gastly en vector','Gastly in vector','arte','vector-de-gastly'],['samurai__01','Samurái','Samurai','arte','samurai'],['teoria-del-color__01','Más allá de la luz','Beyond the light','arte','teoria-del-color'],
+['one-shot__01','Minimalismo','Minimalism','arte','one-shot'],['wallpaper-zx6r__01','Wallpaper ZX-6R','Wallpaper ZX-6R','arte','wallpaper-zx6r'],['quito-en-llamas__01','Quito en llamas','Quito on fire','arte','quito-en-llamas'],['arte-abstracto__01','Arte abstracto','Abstract art','arte','arte-abstracto'],
+['nobody-cares__01','Nobody Cares','Nobody Cares','arte','nobody-cares'],['retrato-chito-vera__01','Retrato Chito Vera','Chito Vera portrait','arte','retrato-chito-vera'],['patricio-star__01','Patricio Star','Patricio Star','arte','patricio-star'],['teoria-del-color-1__01','Katana','Katana','arte','teoria-del-color-1'],
+['animacion-logo-devil-huma__cover','Logo animado DevilHuma','DevilHuma animated logo','motion','animacion-logo-devil-huma'],['animacion-en-after-effects__cover','Bauhaus en After Effects','Bauhaus in After Effects','motion','animacion-en-after-effects'],['animacion-de-logo__cover','Animación de logo Bankia','Bankia logo animation','motion','animacion-de-logo'],
+['animacion-de-logo-1__cover','Dental Solutions animado','Dental Solutions animated','motion','animacion-de-logo-1'],['video-generado-en-ia__cover','Video generado con IA','AI-generated video','motion','video-generado-en-ia'],['helvetica__cover','Helvetica en movimiento','Helvetica in motion','motion','helvetica'],
+['animacion-logo__cover','DevilHuma wordmark','DevilHuma wordmark','motion','animacion-logo'],['turisteando__cover','Turisteando ando','Turisteando ando','motion','turisteando'],['render-1__cover','Edición de video','Video editing','motion','render-1'],
+['basilica-del-voto-nacional__01','Basílica del Voto Nacional','Basílica del Voto Nacional','foto','basilica-del-voto-nacional'],['quito-fest__01','Quito Fest','Quito Fest','foto','quito-fest'],['centro-historico-de-quito__01','Centro Histórico','Historic centre','foto','centro-historico-de-quito'],
+['virgen-del-panecillo__01','Virgen del Panecillo','Virgen del Panecillo','foto','virgen-del-panecillo'],['tardes-de-caballos__01','Tardes de caballos','Horse afternoons','foto','tardes-de-caballos'],
+['velocidad-obturador-iso__05','Cóctel','Cocktail','foto','velocidad-obturador-iso'],['velocidad-obturador-iso__07','Alta velocidad','High speed','foto','velocidad-obturador-iso'],['velocidad-obturador-iso__08','Escultura','Sculpture','foto','velocidad-obturador-iso'],
+['cafe-racer__01','Café Racer','Café Racer','foto','cafe-racer'],['contraste__01','Contraste','Contrast','foto','contraste'],['sunset__01','Sunset','Sunset','foto','sunset'],['san-blas__01','San Blas','San Blas','foto','san-blas'],['inti__01','Inti','Inti','foto','inti']
+].map(([k,es,en,c,s])=>({src:'img/'+k+'.jpg',ti:{es,en},c,url:'https://daviduio91.myportfolio.com/'+s}));
+const CATS={marca:{n:'01',es:['Identidad de marca','Marcas completas: concepto, logotipo, manual, empaque y aplicaciones.'],en:['Brand identity','Complete brands: concept, logo, guidelines, packaging and applications.']},
+redes:{n:'02',es:['Redes y campañas','Series de posts, fechas clave, promociones, causas sociales y e-commerce.'],en:['Social & campaigns','Post series, key dates, promotions, social causes and e-commerce.']},
+arte:{n:'03',es:['Ilustración y arte','Pósters, personajes en vector, piezas editoriales y fotomontajes.'],en:['Illustration & art','Posters, vector characters, editorial pieces and photo compositing.']},
+motion:{n:'04',es:['Motion, 3D y video','Logos animados, motion graphics, render 3D y video con IA. Los videos se reproducen en la página del proyecto.'],en:['Motion, 3D & video','Animated logos, motion graphics, 3D render and AI video. The videos play on each project page.']},
+foto:{n:'05',es:['Fotografía','Ciudad, eventos, retrato y producto, todo con fotografía propia.'],en:['Photography','City, events, portrait and product, all with my own photography.']}};
+const title=w=>w.ti[L];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch=matchMedia('(hover: none), (pointer: coarse)').matches;
+
+/* protección básica: sin clic derecho ni arrastre sobre las imágenes */
+document.addEventListener('contextmenu',e=>{if(e.target.closest('img,.card3d,.ccard,.mosaic,.reveal,.lbimg'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+
+/* lightbox */
+const lb=document.getElementById('lb');let lbItem=null;
+const fillLb=()=>{if(!lbItem)return;const w=lbItem;document.getElementById('lbImg').src=w.src;document.getElementById('lbImg').alt=title(w);document.getElementById('lbT').textContent=title(w);document.getElementById('lbC').textContent=CATS[w.c][L][0];document.getElementById('lbLink').href=w.url};
+const open=w=>{lbItem=w;fillLb();try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
+document.getElementById('lbClose').onclick=()=>lb.close();
+/* la ventana abierta queda por encima de todo: el cursor propio se mueve dentro de ella mientras está abierta */
+const curEls=()=>[...document.querySelectorAll('.cdot,.cring,.trail')];
+const moveCur=into=>curEls().forEach(n=>into.appendChild(n));
+new MutationObserver(()=>moveCur(lb.open?lb:document.body)).observe(lb,{attributes:true,attributeFilter:['open']});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+/* head reveal */
+const rv=document.getElementById('reveal'),rc=document.getElementById('revColor'),rr=document.getElementById('revRing');
+let hx=.5,hy=.35,tx=.5,ty=.35,hr=150,tr=150,live=false,t0=performance.now();
+const setR=(e)=>{const b=rv.getBoundingClientRect();tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height;live=true};
+rv.addEventListener('pointermove',setR);rv.addEventListener('pointerdown',e=>{setR(e);tr=230});
+rv.addEventListener('pointerup',()=>tr=150);rv.addEventListener('pointerleave',()=>{live=false;tr=150});
+function headLoop(now){
+ if(!live&&!reduce){const s=(now-t0)/1000;tx=.42+Math.sin(s*.7)*.18;ty=.38+Math.sin(s*1.1)*.12}
+ hx+=(tx-hx)*.12;hy+=(ty-hy)*.12;hr+=(tr-hr)*.15;
+ const b=rv.getBoundingClientRect(),r=Math.min(hr,b.width*.42);
+ rc.style.setProperty('--x',hx*100+'%');rc.style.setProperty('--y',hy*100+'%');rc.style.setProperty('--r',r+'px');
+ rr.style.setProperty('--d',r*1.25+'px');rr.style.transform=`translate(${hx*b.width}px,${hy*b.height}px)`;
+ requestAnimationFrame(headLoop)}
+requestAnimationFrame(headLoop);
+
+/* 3D orbit gallery */
+const ring=document.getElementById('ring'),stage=document.getElementById('stage'),chips=document.getElementById('chips');
+let items=[],ang=0,vel=0,drag=null,moved=0,cur='todo';
+const pick=c=>{let l=c==='todo'?W.filter((w,i)=>i%4===0):W.filter(w=>w.c===c);return l.slice(0,20)};
+function build(){
+ items=pick(cur);const N=Math.max(items.length,8),cw=stage.clientWidth<600?140:230;
+ const R=Math.round((cw/2)/Math.tan(Math.PI/N)*1.12);
+ ring.style.setProperty('--w',cw+'px');ring.dataset.r=R;
+ ring.innerHTML=items.map((w,i)=>`<div class="card3d" data-i="${i}" style="transform:rotateY(${i*360/N}deg) translateZ(${R}px)"><img src="${esc(w.src)}" alt="${esc(title(w))}" loading="lazy"><span>${esc(title(w))}</span></div>`).join('');
+}
+function buildChips(){chips.innerHTML=[['todo',t('all')],...Object.entries(CATS).map(([k,v])=>[k,v[L][0]])].map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join('')}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));build();vel=4});
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang};moved=0;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));const na=drag.a+dx*.25;vel=na-ang;ang=na});
+stage.addEventListener('pointerup',e=>{if(drag&&moved<6){stage.releasePointerCapture(e.pointerId);const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('card3d'));if(el)open(items[+el.dataset.i])}drag=null});
+addEventListener('keydown',e=>{const r=stage.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowLeft')vel-=3;if(e.key==='ArrowRight')vel+=3});
+let ro1=new ResizeObserver(build);ro1.observe(stage);
+function orbitLoop(){
+ if(!drag){vel*=.95;ang+=vel+(reduce?0:.12)}
+ ring.style.transform=`translateZ(-${Math.round((ring.dataset.r||400)*.9)}px) rotateX(-14deg) rotateY(${ang}deg)`;
+ const N=Math.max(items.length,8),cs=ring.children;
+ for(let i=0;i<cs.length;i++){const c=Math.cos((i*360/N+ang)*Math.PI/180);cs[i].style.opacity=c<0?.32+.68*(1+c)*.4:1}
+ requestAnimationFrame(orbitLoop)}
+requestAnimationFrame(orbitLoop);
+
+/* curved carousel */
+const cv=document.getElementById('curve');
+const SEL=[0,3,6,11,13,24,29,33,36,42,43,45,47,52,60,62,68,73,76].map(i=>W[i]);
+function buildCurve(){cv.innerHTML=SEL.map((w,i)=>`<div class="ccard" data-i="${i}"><div class="ph"><img src="${esc(w.src)}" alt="${esc(title(w))}" loading="lazy"></div><p>${esc(title(w).split(' · ')[0])}</p></div>`).join('');cards=[...cv.children]}
+let cards=[];buildCurve();let off=0,cvel=0,cdrag=null,cmov=0,target=null;
+const geom=()=>{const w=cv.clientWidth,cw=w<600?190:270;cv.style.setProperty('--cw',cw+'px');return{cw,gap:cw*1.1,R:Math.max(w*1.25,1000)}};
+let G=geom();let ro2=new ResizeObserver(()=>G=geom());ro2.observe(cv);
+cv.addEventListener('pointerdown',e=>{cdrag={x:e.clientX,o:off};cmov=0;target=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!cdrag)return;const dx=e.clientX-cdrag.x;cmov=Math.max(cmov,Math.abs(dx));const n=cdrag.o-dx;cvel=n-off;off=n});
+cv.addEventListener('pointerup',e=>{if(cdrag&&cmov<6){cv.releasePointerCapture(e.pointerId);const el=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('ccard'));if(el)open(SEL[+el.dataset.i])}cdrag=null});
+cv.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();cvel+=e.deltaX*.15}},{passive:false});
+const step=d=>{target=Math.round(off/G.gap+d)*G.gap};
+document.getElementById('cPrev').onclick=()=>step(-1);document.getElementById('cNext').onclick=()=>step(1);
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+function curveLoop(){
+ const L2=SEL.length*G.gap;
+ if(target!==null){off+=(target-off)*.12;if(Math.abs(target-off)<.5){off=target;target=null}}
+ else if(!cdrag){cvel*=.93;off+=cvel;if(Math.abs(cvel)<.3&&!reduce){off+=.35}}
+ cards.forEach((c,i)=>{let p=((i*G.gap-off)%L2+L2)%L2;if(p>L2/2)p-=L2;const th=p/G.R;
+  const x=Math.sin(th)*G.R,y=(1-Math.cos(th))*G.R*.8,s=1-Math.min(Math.abs(th),1)*.12;
+  c.style.transform=`translate(${x}px,${y}px) rotate(${th*50}deg) scale(${s})`;c.style.opacity=Math.abs(th)>1.1?0:1});
+ requestAnimationFrame(curveLoop)}
+requestAnimationFrame(curveLoop);
+
+/* category mosaics */
+const catsEl=document.getElementById('cats');
+function buildCats(){catsEl.innerHTML=Object.entries(CATS).map(([k,v])=>{
+ const list=W.map((w,i)=>({w,i})).filter(o=>o.w.c===k);
+ return `<article class="cat"><div class="meta"><p class="num">${v.n}</p><h3>${esc(v[L][0])}</h3><p class="lead">${esc(v[L][1])}</p></div><div class="mosaic">${list.map((o,j)=>`<button data-i="${o.i}" class="${j%7===0?'w':''}" data-cur="view"><img src="${esc(o.w.src)}" alt="${esc(title(o.w))}" loading="lazy"><span>${esc(title(o.w))}</span></button>`).join('')}</div></article>`}).join('')}
+catsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(W[+b.dataset.i])});
+
+/* contacto interactivo: armar el mensaje */
+const svcEl=document.getElementById('svc'),bName=document.getElementById('bName'),bMsg=document.getElementById('bMsg'),bPrev=document.getElementById('bPrev');
+let picked=new Set();
+function buildSvc(){svcEl.innerHTML=t('svc').map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${picked.has(i)}">${esc(s)}</button>`).join('')}
+svcEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.s;picked.has(i)?picked.delete(i):picked.add(i);b.setAttribute('aria-pressed',picked.has(i));msg()});
+const text=()=>{const n=bName.value.trim(),sv=[...picked].map(i=>t('svc')[i]),m=bMsg.value.trim();if(!n&&!sv.length&&!m)return'';
+ return `${t('hello')} ${n||'…'}.${sv.length?` ${t('need')}: ${sv.join(', ')}.`:''}${m?` ${m}`:''}`};
+function msg(){const s=text();bPrev.textContent=s||t('empty');
+ document.getElementById('sendWa').href='https://wa.me/593983226735'+(s?'?text='+encodeURIComponent(s):'');
+ document.getElementById('sendMail').href='mailto:daviduio91@hotmail.com?subject='+encodeURIComponent(t('subject'))+(s?'&body='+encodeURIComponent(s):'')}
+bName.addEventListener('input',msg);bMsg.addEventListener('input',msg);
+document.getElementById('builder').addEventListener('submit',e=>e.preventDefault());
+document.getElementById('copyMail').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText('daviduio91@hotmail.com');o.textContent=t('copied')}catch(e){o.textContent=t('copyFail')}setTimeout(()=>o.textContent='',3500)});
+/* botones magnéticos */
+if(!touch&&!reduce)document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* idioma */
+function applyLang(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=T[L][el.dataset.i];if(v==null)return;if(el.hasAttribute('data-html'))el.innerHTML=v;else el.textContent=v});
+ document.querySelectorAll('[data-i-aria]').forEach(el=>el.setAttribute('aria-label',T[L][el.dataset.iAria]));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ buildChips();build();buildCurve();buildCats();buildSvc();msg();fillLb();
+ try{localStorage.setItem('dv-lang',L)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;applyLang()}));
+applyLang();
+
+/* cursor propio: punto, anillo con estados y una estela corta */
+if(!touch){
+ const d=document.getElementById('cdot'),r=document.getElementById('cring'),lab=document.getElementById('clab');
+ d.hidden=r.hidden=false;document.documentElement.classList.add('has-cur');
+ const tr=[...Array(reduce?0:5)].map((_,i)=>{const e=document.createElement('div');e.className='trail';e.style.opacity=(.45-i*.08).toFixed(2);e.style.scale=(1-i*.15).toFixed(2);document.body.appendChild(e);return{e,x:0,y:0}});
+ let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});
+ addEventListener('pointerdown',()=>r.classList.add('down'));addEventListener('pointerup',()=>r.classList.remove('down'));
+ addEventListener('pointerover',e=>{const el=e.target.closest('[data-cur],a,button,input,textarea,.card3d,.ccard');let st='';
+  if(el){st=el.closest('.card3d,.ccard')?'view':(el.dataset.cur||'link');}
+  r.className='cring'+(st?' '+st:'')+(e.target.closest('.curve-sec,.contact')&&!st?' dark':'');
+  lab.textContent=st==='view'?t('view'):st==='drag'?t('drag'):''});
+ document.addEventListener('mouseleave',()=>{d.style.opacity=r.style.opacity=0});document.addEventListener('mouseenter',()=>{d.style.opacity=r.style.opacity=1});
+ (function loop(){rx+=(x-rx)*.2;ry+=(y-ry)*.2;d.style.transform=`translate(${x}px,${y}px)`;r.style.transform=`translate(${rx}px,${ry}px)`;
+  let px=x,py=y;tr.forEach(p=>{p.x+=(px-p.x)*.35;p.y+=(py-p.y)*.35;p.e.style.transform=`translate(${p.x}px,${p.y}px)`;px=p.x;py=p.y});
+  requestAnimationFrame(loop)})();
+}
+}
+</script>
+</body>
+</html>
