@@ -401,7 +401,10 @@ if(!touch&&!reduce)document.querySelectorAll('.mag').forEach(b=>{b.addEventListe
 /* menú: ir directo a cada sección, corrigiendo si algo de arriba cambia de alto mientras se desplaza */
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();
  const top=()=>id==='inicio'?0:el.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:top(),behavior:reduce?'auto':'smooth'});
- let n=0;const fix=()=>{n++;const d=id==='inicio'?scrollY:Math.abs(el.getBoundingClientRect().top-64);if(d>4)window.scrollTo({top:top(),behavior:'auto'});if(n<3)setTimeout(fix,500)};setTimeout(fix,900);
+ /* solo corrige si la persona no ha vuelto a mover la página: así nunca bloquea el scroll */
+ let n=0,stop=false;const off=()=>{stop=true;['wheel','touchstart','keydown','pointerdown'].forEach(t=>removeEventListener(t,off))};
+ setTimeout(()=>['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,off,{passive:true,once:true})),50);
+ const fix=()=>{if(stop)return;n++;const d=id==='inicio'?scrollY:Math.abs(el.getBoundingClientRect().top-64);if(d>4)window.scrollTo({top:top(),behavior:'auto'});if(n<3)setTimeout(fix,500);else off()};setTimeout(fix,900);
  try{history.replaceState(null,'','#'+id)}catch(err){}}));
 
 /* botón para volver al inicio: aparece al bajar */
