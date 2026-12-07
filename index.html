@@ -41,11 +41,11 @@ img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none;-webkit
 /* cursor propio: un punto y un anillo que reaccionan a lo que hay debajo */
 .has-cur,.has-cur *{cursor:none!important}
 .cdot,.cring{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%}
-.cdot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--coral)}
-.cring{width:42px;height:42px;margin:-21px 0 0 -21px;border:1.5px solid #F7F4EFAA;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
-.cring b{font:700 13px 'DM Sans',sans-serif;color:#16131C;opacity:0;transition:opacity .2s;white-space:nowrap}
-.cring.link{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--coral)}
-.cring.view,.cring.drag{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--coral);border-color:var(--coral)}
+.cdot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--coral)}
+.cring{width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid #F7F4EFAA;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.cring b{font:700 11px 'DM Sans',sans-serif;color:#16131C;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cring.link{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:var(--coral)}
+.cring.view,.cring.drag{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--coral);border-color:var(--coral)}
 .cring.view b,.cring.drag b{opacity:1}
 .cring.down{scale:.85}
 .cring.dark{border-color:#16131C}
@@ -398,14 +398,10 @@ document.getElementById('copyMail').addEventListener('click',async()=>{const o=d
 /* botones magnéticos */
 if(!touch&&!reduce)document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 
-/* menú: ir directo a cada sección, corrigiendo si algo de arriba cambia de alto mientras se desplaza */
+/* menú: un solo desplazamiento suave hasta la sección, sin correcciones que puedan pelear con el scroll de la persona */
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();
- const top=()=>id==='inicio'?0:el.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:top(),behavior:reduce?'auto':'smooth'});
- /* solo corrige si la persona no ha vuelto a mover la página: así nunca bloquea el scroll */
- let n=0,stop=false;const off=()=>{stop=true;['wheel','touchstart','keydown','pointerdown'].forEach(t=>removeEventListener(t,off))};
- setTimeout(()=>['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,off,{passive:true,once:true})),50);
- const fix=()=>{if(stop)return;n++;const d=id==='inicio'?scrollY:Math.abs(el.getBoundingClientRect().top-64);if(d>4)window.scrollTo({top:top(),behavior:'auto'});if(n<3)setTimeout(fix,500);else off()};setTimeout(fix,900);
- try{history.replaceState(null,'','#'+id)}catch(err){}}));
+ const y=id==='inicio'?0:el.getBoundingClientRect().top+scrollY-64;window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+ try{history.replaceState(null,'',id==='inicio'?location.pathname:'#'+id)}catch(err){}}));
 
 /* botón para volver al inicio: aparece al bajar */
 const toTop=document.getElementById('toTop');
